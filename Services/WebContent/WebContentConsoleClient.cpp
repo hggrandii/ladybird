@@ -7,6 +7,7 @@
  * SPDX-License-Identifier: BSD-2-Clause
  */
 
+#include "LibJS/Runtime/Value.h"
 #include <LibJS/Runtime/GlobalEnvironment.h>
 #include <LibJS/Runtime/ObjectEnvironment.h>
 #include <LibJS/Runtime/Realm.h>
@@ -51,6 +52,9 @@ void WebContentConsoleClient::handle_input(StringView js_source)
     if (!result.is_error()) {
         m_console_global_environment_extensions->set_most_recent_result(result.value());
         handle_result(result.value());
+    } else {
+        // FIXME: add proper parse error printout
+        handle_result(JS::js_undefined());
     }
 }
 
